@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Image Processing App</title>
+</head>
+<body>
+    <h2>Upload Image for Processing</h2>
+    <form action="/process" method="post" enctype="multipart/form-data">
+        <input type="file" name="image" required><br><br>
+        <input type="submit" value="Process Image">
+    </form>
+
+    {% if original %}
+        <h3>Original Image:</h3>
+        <img src="{{ original }}" width="300"><br><br>
+
+        <h3>Processed Images:</h3>
+        Gray: <img src="{{ gray }}" width="300"><br>
+        Resized: <img src="{{ resized }}" width="300"><br>
+        Flip Horizontal: <img src="{{ flip_h }}" width="300"><br>
+        Flip Vertical: <img src="{{ flip_v }}" width="300"><br>
+        Rotated: <img src="{{ rotated }}" width="300"><br>
+    {% endif %}
+</body>
+</html>
